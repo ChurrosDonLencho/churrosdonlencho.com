@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Churros Don Lencho</title>
-<meta name="claude:search" content="Business website for Churros Don Lencho, a Jalisco-style churro truck in Phoenix, Arizona. Visitors see the hours and location, browse the menu, read the story and write a catering request to send on Instagram. Hibiscus red and white, with a large illustration of churros in a paper cup. Also: food truck site, restaurant landing page.">
+<meta name="claude:search" content="Business website for Churros Don Lencho, a Jalisco-style churro truck in Phoenix, Arizona. Visitors see the hours and location, browse the menu, read the story and write a catering request to send by email or Instagram. Hibiscus red and white, with a large illustration of churros in a paper cup. Also: food truck site, restaurant landing page.">
 <meta name="description" content="Jalisco-style vegan churros, stuffed rellenos, sundaes and cold chocolate in Phoenix, Arizona. Open Thursday to Sunday, 6 to 10 PM.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=League+Spartan:wght@600;700&display=swap">
 <style>
@@ -154,8 +154,8 @@ footer .f{margin-left:0}}
 
 <section class="cater" id="catering"><div class="in">
 <div><h2>Churros for your event</h2>
-<p>We cater private events alongside our regular evenings. Every event is quoted individually, so reach out for yours: fill in the details, copy the message, and send it to us on Instagram.</p>
-<p>Prefer to write your own? Message <a href="https://ig.me/m/churrosdonlencho" target="_blank" rel="noopener">@churrosdonlencho</a>.</p></div>
+<p>We cater private events alongside our regular evenings. Every event is quoted individually, so reach out for yours: fill in the details, then email them to us or send them on Instagram.</p>
+<p>Prefer to write your own? Email <a href="mailto:churrosdonlencho@gmail.com">churrosdonlencho@gmail.com</a> or message <a href="https://ig.me/m/churrosdonlencho" target="_blank" rel="noopener">@churrosdonlencho</a>.</p></div>
 <form id="ask">
 <label for="who">Your name<input id="who" autocomplete="name"></label>
 <label for="kind">Type of event<select id="kind"><option>Birthday</option><option>Wedding</option><option>Quinceañera</option><option>Company event</option><option>School or community event</option><option>Other event</option></select></label>
@@ -163,13 +163,13 @@ footer .f{margin-left:0}}
 <label for="guests">Number of guests<input id="guests" type="number" min="1" inputmode="numeric"></label>
 <label for="place" class="w">City or neighborhood<input id="place"></label>
 <p id="msg" class="w" aria-live="polite"></p>
-<div class="btns w"><button class="btn" id="copy">Copy message</button><a class="btn alt" href="https://ig.me/m/churrosdonlencho" target="_blank" rel="noopener">Open Instagram</a></div>
+<div class="btns w"><a class="btn" id="mail" href="mailto:churrosdonlencho@gmail.com">Email us</a><button class="btn alt" id="copy">Copy message</button><a class="btn alt" href="https://ig.me/m/churrosdonlencho" target="_blank" rel="noopener">Open Instagram</a></div>
 <p id="ok" class="w" role="status"></p>
 </form>
 </div></section>
 </main>
 <footer><div class="in"><img src="logo.jpg" alt="Churros Don Lencho logo">
-<p>63rd Ave &amp; Lower Buckeye Rd, Phoenix, AZ 85043<br>Thursday to Sunday, 6 to 10 PM</p>
+<p>63rd Ave &amp; Lower Buckeye Rd, Phoenix, AZ 85043<br>Thursday to Sunday, 6 to 10 PM<br><a href="mailto:churrosdonlencho@gmail.com">churrosdonlencho@gmail.com</a></p>
 <div class="f"><a href="https://www.instagram.com/churrosdonlencho/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/churrosdonlencho" target="_blank" rel="noopener">Facebook</a></div>
 </div></footer>
 <script>
@@ -193,13 +193,14 @@ const write=()=>{
   const who=$('who').value.trim(),g=$('guests').value,pl=$('place').value.trim(),dv=$('day').value;
   const date=dv&&new Date(dv+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   $('msg').textContent='Hi Churros Don Lencho!'+(who?` My name is ${who}.`:'')+` I'd like to ask about catering. Event: ${$('kind').value.toLowerCase()}.`+(date?` Date: ${date}.`:'')+(g?` Guests: ${g}.`:'')+(pl?` Location: ${pl}.`:'')+' Are you available, and could you send me a quote?';
+  $('mail').href='mailto:churrosdonlencho@gmail.com?subject='+encodeURIComponent('Catering quote request')+'&body='+encodeURIComponent($('msg').textContent);
   $('ok').textContent='';
 };
 $('ask').addEventListener('input',write);write();
 $('ask').addEventListener('submit',async e=>{
   e.preventDefault();
-  try{await navigator.clipboard.writeText($('msg').textContent);$('ok').textContent='Copied. Now open Instagram and paste it into a message to us.'}
-  catch{getSelection().selectAllChildren($('msg'));$('ok').textContent='The message is selected. Copy it, then paste it into Instagram.'}
+  try{await navigator.clipboard.writeText($('msg').textContent);$('ok').textContent='Copied. Now paste it into an Instagram message or an email to us.'}
+  catch{getSelection().selectAllChildren($('msg'));$('ok').textContent='The message is selected. Copy it, then paste it into Instagram or an email.'}
 });
 }
 </script>
